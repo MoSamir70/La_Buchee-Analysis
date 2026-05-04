@@ -1,0 +1,23 @@
+{
+  "visual": {
+    "name": "paraHTMLViewer",
+    "displayName": "ParaHTMLViewer",
+    "guid": "paraHTMLViewerC2AD224EF75E443AB988740A34F595EE",
+    "visualClassName": "Visual",
+    "version": "2.0.1",
+    "description": "The Paradigm BI HTML Viewer allows you to display HTML code within your Power BI reports",
+    "supportUrl": "https://paradigmbi.com.au/Contact",
+    "gitHubUrl": "https://github.com/ParadigmBI/paraHtmlViewer"
+  },
+  "apiVersion": "4.2.0",
+  "author": {
+    "name": "Paradigm BI",
+    "email": "dmitry@mike.allen.com.au"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": [],
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json"
+}

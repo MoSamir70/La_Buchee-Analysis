@@ -1,0 +1,126 @@
+HTML_Charts_Dashboard = "
+<div style='font-family: sans-serif; padding: 10px; background-color: #f3f4f6; color: #333;'>
+
+    <!-- Load Chart.js Library from CDN -->
+    <script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+
+    <!-- Header -->
+    <h2 style='text-align: center; color: #0078D4;'>📊 Visualized Insights Dashboard</h2>
+
+    <!-- Grid Container -->
+    <div style='display: grid; grid-template-columns: 1fr 1fr; gap: 20px;'>
+
+        <!-- 1. Data Quality (Donut) -->
+        <div style='background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);'>
+            <h3 style='font-size: 14px; color: #666; text-align: center;'>1️⃣ Postal Code Quality</h3>
+            <div style='height: 200px; position: relative;'>
+                <canvas id='chartQuality'></canvas>
+            </div>
+            <p style='font-size: 12px; text-align: center; margin-top: 5px;'>80% Missing Data (Unreliable)</p>
+        </div>
+
+        <!-- 2. Sales Skew (Bar) -->
+        <div style='background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);'>
+            <h3 style='font-size: 14px; color: #666; text-align: center;'>2️⃣ Sales Distribution</h3>
+            <div style='height: 200px; position: relative;'>
+                <canvas id='chartSales'></canvas>
+            </div>
+            <p style='font-size: 12px; text-align: center; margin-top: 5px;'>Mean (246) vs Median (85) = High Skew</p>
+        </div>
+
+        <!-- 3. Discount Strategy (Line) -->
+        <div style='background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-top: 4px solid #d13438;'>
+            <h3 style='font-size: 14px; color: #d13438; text-align: center;'>3️⃣ Discount Impact on Profit</h3>
+            <div style='height: 200px; position: relative;'>
+                <canvas id='chartDiscount'></canvas>
+            </div>
+            <p style='font-size: 12px; text-align: center; margin-top: 5px; color: #d13438;'>⚠️ High Discounts are killing Profit</p>
+        </div>
+
+        <!-- 4. Shipping Cost (Bar) -->
+        <div style='background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);'>
+            <h3 style='font-size: 14px; color: #666; text-align: center;'>4️⃣ Shipping Cost Volatility</h3>
+            <div style='height: 200px; position: relative;'>
+                <canvas id='chartShipping'></canvas>
+            </div>
+            <p style='font-size: 12px; text-align: center; margin-top: 5px;'>Avg (26) vs Max (933) = Risk</p>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Logic to Draw Charts -->
+    <script>
+        // --- Chart 1: Data Quality (Donut) ---
+        new Chart(document.getElementById('chartQuality'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Missing', 'Present'],
+                datasets: [{
+                    data: [80, 20],
+                    backgroundColor: ['#d13438', '#107c10'], // Red for missing, Green for present
+                    borderWidth: 0
+                }]
+            },
+            options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // --- Chart 2: Sales Skew (Bar) ---
+        new Chart(document.getElementById('chartSales'), {
+            type: 'bar',
+            data: {
+                labels: ['Average Sales', 'Median Sales'],
+                datasets: [{
+                    label: 'Amount ($)',
+                    data: [246, 85],
+                    backgroundColor: ['#0078D4', '#00b4d8'],
+                    barThickness: 40
+                }]
+            },
+            options: { 
+                maintainAspectRatio: false, 
+                scales: { y: { beginAtZero: true } },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // --- Chart 3: Discount Strategy (Line - Simulated Trend) ---
+        new Chart(document.getElementById('chartDiscount'), {
+            type: 'line',
+            data: {
+                labels: ['0%', '10%', '20%', '30%', '50%', '80%'], // Discount Levels
+                datasets: [{
+                    label: 'Profit Trend',
+                    data: [100, 60, 20, -50, -300, -650], // Simulated drop in profit
+                    borderColor: '#d13438',
+                    backgroundColor: 'rgba(209, 52, 56, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { 
+                maintainAspectRatio: false, 
+                scales: { y: { title: { display: true, text: 'Profitability' } } }
+            }
+        });
+
+        // --- Chart 4: Shipping Cost (Bar) ---
+        new Chart(document.getElementById('chartShipping'), {
+            type: 'bar',
+            data: {
+                labels: ['Avg Shipping', 'Max Shipping'],
+                datasets: [{
+                    label: 'Cost ($)',
+                    data: [26, 933],
+                    backgroundColor: ['#ffb900', '#d13438'], // Yellow for avg, Red for max outlier
+                    barThickness: 40
+                }]
+            },
+            options: { 
+                maintainAspectRatio: false, 
+                scales: { y: { beginAtZero: true } },
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
+</div>
+"

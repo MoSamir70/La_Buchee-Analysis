@@ -1,0 +1,184 @@
+{
+    "privileges": [],
+    "dataRoles": [
+        {
+            "displayNameKey": "Roles_Values",
+            "descriptionKey": "Roles_Values_Description",
+            "displayName": "Values",
+            "description": "Values description.",
+            "name": "content",
+            "kind": "GroupingOrMeasure"
+        },
+        {
+            "displayNameKey": "Roles_Sampling",
+            "descriptionKey": "Roles_Sampling_Description",
+            "displayName": "Sampling",
+            "description": "Sampling description.",
+            "name": "sampling",
+            "kind": "GroupingOrMeasure"
+        },
+        {
+            "displayNameKey": "Roles_Tooltips",
+            "descriptionKey": "Roles_Tooltips_Description",
+            "displayName": "Tooltips",
+            "description": "Tooltips description.",
+            "name": "tooltips",
+            "kind": "Measure"
+        }
+    ],
+    "objects": {
+        "contentFormatting": {
+            "properties": {
+                "showRawHtml": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "format": {
+                    "type": {
+                        "enumeration": [
+                            {
+                                "displayNameKey": "Enum_RenderFormat_HTML",
+                                "displayName": "HTML",
+                                "value": "html"
+                            },
+                            {
+                                "displayNameKey": "Enum_RenderFormat_Mardown",
+                                "displayName": "Markdown",
+                                "value": "markdown"
+                            }
+                        ]
+                    }
+                },
+                "fontFamily": {
+                    "type": {
+                        "formatting": {
+                            "fontFamily": true
+                        }
+                    }
+                },
+                "fontSize": {
+                    "type": {
+                        "formatting": {
+                            "fontSize": true
+                        }
+                    }
+                },
+                "fontColour": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "align": {
+                    "type": {
+                        "formatting": {
+                            "alignment": true
+                        }
+                    }
+                },
+                "hyperlinks": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "userSelect": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "noDataMessage": {
+                    "type": {
+                        "text": true
+                    }
+                }
+            }
+        },
+        "stylesheet": {
+            "properties": {
+                "stylesheet": {
+                    "type": {
+                        "text": true
+                    }
+                },
+                "test": {
+                    "type": {
+                        "text": true
+                    }
+                }
+            }
+        },
+        "crossFilter": {
+            "properties": {
+                "enabled": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "useTransparency": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "transparencyPercent": {
+                    "type": {
+                        "integer": true
+                    }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "content": {
+                        "max": 1
+                    }
+                }
+            ],
+            "table": {
+                "rows": {
+                    "select": [
+                        {
+                            "for": {
+                                "in": "sampling"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "content"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "tooltips"
+                            }
+                        }
+                    ],
+                    "dataReductionAlgorithm": {
+                        "top": {}
+                    }
+                }
+            }
+        }
+    ],
+    "sorting": {
+        "default": {}
+    },
+    "supportsLandingPage": true,
+    "suppressDefaultTitle": true,
+    "supportsKeyboardFocus": true,
+    "tooltips": {
+        "supportedTypes": {
+            "default": true,
+            "canvas": true
+        },
+        "supportEnhancedTooltips": true,
+        "roles": ["tooltips"]
+    },
+    "supportsMultiVisualSelection": true
+}

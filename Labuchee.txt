@@ -1,0 +1,174 @@
+website: https://www.laboucheesa.com/
+instegram: https://www.instagram.com/laboucheesa/
+Twitter: https://x.com/LaBoucheeSA
+FaceBook: https://www.facebook.com/laboucheesa/?locale=ar_AR
+
+--------------------------
+في شركة بعتتلي الملف ده علشان تختبرني كمحلل بيانات قولي ازاي افكر وازاي اعمل شغل محترم خلال يومين وازاي افهم البيزنس واطلع insights وساعدني ف ده
+ملحوظة محددوش التاسك اللي هشتغل بيها بس ال سي في بتاعي فيه python and Power bi 
+ايه رأيك نشتغل بايثون ولا باور ولا الاتنين 
+تقريبا مفيش صفحة ليهم ع لينكدان + قولي هل الشركة سعودية ولا فرع من شركة تانية علشان نحدد الجمهور المستهدف + اعتقد انهم اعطوني dummay data لان الاماكن بالاكسيل فايل مش عربية 
+ + الHR 
+مصرية
+
+------------------- Design
+
+الألوان في الداشبورد: حاول تخلي الألوان قريبة من هوية الكافيه (لو مفيش لون معين، استخدم ألوان محايدة جداً: أبيض، رما
+دي غامق، ولمسة ذهبي أو بني عشان يدي Feelings بتاعة الكافيهات الفاخرة).
+
+ *"Global Superstore Sales Analysis - Prepared by [اسمك] - Applicable to La Bouchee SA Operations**
+
+--------- Time Managment
+
+3 hours for business
+2 identity (design) + Audiness
+5 python
+5 Power bi 
+------------
+2-> 6 Mapping business context + KPIs
+7 -> break
+8 -> 10 Python ETL Cleanign 
+10-> 1 Sleep
+1 -> 4 Dashboard
+
+---------------------------  Ask HR 
+
+1- "شكراً على الملف، بدأت أشتغل عليه. عندي سؤال واحد بس — 
+هل المطلوب مني أحلل الداتا دي كما هي،
+ ولا أفترض إنها بتمثل بيزنس معين؟
+ علشان أضمن إن الـ insights اللي هطلعها relevant لشركتكم.
+
+احتمال 2 — 
+بيختبروا هتعمل assumptions إزاي
+هتقدر تقول "افترضت إن الـ Categories دي تمثل
+ product lines" وتمشي.
+
+2- Ask for which tools
+
+------------------------------- ِAnalytical thinking 
+
+From Dummy data  to customization to get business context mapping
+know how i decided assumptions
+know how i get insights with Low givin data
+------------------
+
+🧠 Insights من الـ Data Overview
+1️⃣ Data Quality Insight
+📌 Observation:
+Postal Code فيه 41,296 missing من 51,290 (~80%)
+💡 Insight:
+الكولمن غير موثوق للتحليل الجغرافي الدقيق
+الاعتماد يكون على:
+City
+State
+Country
+Market
+🎯 Recommendation:
+
+Drop العمود ده أو تجاهله في أي analysis
+→ Decision صح (وأنت عملته 👍)
+
+2️⃣ Sales & Profit Behavior
+📌 Observation:
+Average Sales = 246
+Median Sales = 85
+👉 توزيع skewed (في outliers كبيرة)
+Profit:
+mean = 28
+median = 9
+min = -6599 😳
+💡 Insight:
+في عدد قليل من الطلبات الكبيرة جدًا بتسحب المتوسط لفوق
+في خسائر ضخمة جدًا → مش مجرد loss بسيط
+🎯 Business Meaning:
+
+الشركة عندها مشكلة Risk Management
+مش كل sale كويس… في sales بتخسر بشكل خطير
+
+3️⃣ Discount Strategy (خطير جدًا ⚠️)
+📌 Observation:
+Average Discount = 0.14 (14%)
+Max Discount = 85% 😳
+💡 Insight:
+الشركة بتدي خصومات عالية جدًا
+وده غالبًا سبب الخسائر الكبيرة
+🎯 Hypothesis (مهم تقولها):
+
+"High discounts are likely destroying profitability"
+
+👉 دي نقطة لازم تثبتها في التحليل الجاي
+
+4️⃣ Profit Distribution
+📌 Observation:
+25% من العمليات = 0 profit أو أقل
+min = -6599
+💡 Insight:
+نسبة كبيرة من العمليات:
+يا إما break-even
+أو خسارة
+🎯 Business Meaning:
+
+الشركة مش بتفلتر العمليات الخاسرة كويس
+
+5️⃣ Shipping Cost Impact
+📌 Observation:
+Average Shipping Cost ≈ 26
+Max = 933 😳
+💡 Insight:
+في طلبات تكلفة الشحن فيها ضخمة جدًا
+ممكن تكون سبب مباشر للخسارة
+🎯 Hypothesis:
+
+"High shipping cost might be killing profit in some orders"
+
+6️⃣ Order Size Behavior
+📌 Observation:
+Average Quantity = 3.4
+Max = 14
+💡 Insight:
+معظم الأوردرات صغيرة (low volume)
+مش bulk business
+🎯 Business Meaning:
+
+الشركة معتمدة على high frequency orders مش high volume
+
+🔥 أهم Insight (Executive Level)
+
+لو عايز تبهرهم قول الجملة دي 👇
+
+"The business suffers from profitability leakage driven by high discounts and potentially high shipping costs, despite having strong sales volume."
+
+-----------------------------------------------------------
+
+Orders Table Analysis
+
+Sales Distribution:
+The sales data is right-skewed, majority of transactions involve smaller sales amounts,
+but there are significant outliers with very high sales values.
+The mean sales (~246.49) is considerably higher than the median sales (85.053), confirming this skewness.
+Profit Distribution:
+profit distribution is also right-skewed.
+
+While the mean profit is positive (~28.61), the median profit (9.24) is much lower, indicating that many transactions yield smaller profits.
+A critical insight is the presence of negative profits (losses), with the minimum profit reaching -6599.978.
+
+This suggests that a portion of transactions are highly unprofitable, which warrants further investigation.
+
+Sales and profit distributions are highly right-skewed, indicating that a small number of large transactions significantly impact overall performance
+
+extreme negative profit outliers, indicating high-risk transactions result in substantial losses
+
+The business should identify and control high-loss transactions while maintaining high-value sales
+-------------------
+
+💡 Insight
+
+"A significant portion of transactions are either break-even or loss-making."
+
+"Profit distribution is heavily skewed with many low or negative outcomes."
+
+🎯 Business
+
+Poor filtering → الشركة بتقبل عمليات خسرانة
+
+----------------
